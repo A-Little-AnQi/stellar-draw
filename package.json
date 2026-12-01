@@ -1,0 +1,16 @@
+{
+  "name": "stellar-draw",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.22.0",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "verify": "node scripts/verify-assets.mjs"
+  },
+  "devDependencies": {
+    "vite": "6.4.3"
+  }
+}
