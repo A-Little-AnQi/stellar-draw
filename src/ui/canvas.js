@@ -1,4 +1,22 @@
+import { fetchAsset } from "../assets.js";
+
 const digest = (value) => typeof value === "string" && /^[a-f0-9]{64}$/.test(value);
+async function applyCanvasResolution(input, platform, ui) {
+  const response = await fetchAsset("/data/ui-resolution.json");
+  if (!response.ok) throw new Error("页面参考分辨率缺失");
+  const runtime = await response.json();
+  if (runtime.format !== "stellar-draw/ui-resolution/1" ||
+      runtime.clientExeSha256 !== ui.generator?.inputs?.clientPanelsManifest?.client?.exeSha256 ||
+      runtime.mode !== platform.hostCase.mode || !digest(runtime.proofSha256) ||
+      !Array.isArray(runtime.referenceResolution) || runtime.referenceResolution.length !== 2 ||
+      !runtime.referenceResolution.every(value => Number.isFinite(value) && value > 0)) {
+    throw new Error("页面参考分辨率与当前资源或平台不符");
+  }
+  return { ...input, pageBindings: Object.fromEntries(Object.entries(input.pageBindings).map(([name, binding]) =>
+    [name, { ...binding, referenceResolution: [...runtime.referenceResolution],
+      sourceScalerParameters: binding.sourceScalerParameters && { ...binding.sourceScalerParameters,
+        m_ReferenceResolution: [...runtime.referenceResolution] } }])) };
+}
 function journalsMatched(rows) {
   return Array.isArray(rows) && rows.length >= 2 && rows.length % 2 === 0 && rows.every((row, index) => row.attempt === index % 2 && digest(row.sha256) && digest(row.summary?.sha256) && (index % 2 === 0 || row.sha256 === rows[index - 1].sha256 && row.summary.sha256 === rows[index - 1].summary.sha256));
 }
@@ -24,6 +42,7 @@ function canvasRuntimeForPanel(input, ui, uiSha256, panel) {
   return binding;
 }
 export {
+  applyCanvasResolution,
   canvasRuntimeForPanel,
   journalsMatched
 };

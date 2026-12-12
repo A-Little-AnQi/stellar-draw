@@ -1,0 +1,10 @@
+{
+  "format": "stellar-draw/ui-resolution/1",
+  "clientExeSha256": "8b014f64b5dc12fbc476e0c362b053abfdd7a1378cd282e4ad81057621dbd6b5",
+  "mode": 1,
+  "referenceResolution": [
+    1600,
+    900
+  ],
+  "proofSha256": "be2f2126401d2b4fa9c77bfbc3fc472f1a1d62f5059773161f8e836ea1f8385b"
+}

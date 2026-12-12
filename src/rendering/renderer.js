@@ -360,7 +360,7 @@ async function createSourceRenderer(canvas, source, { onError = () => {
           if (Boolean(a.draw.source.background) !== Boolean(b.draw.source.background)) return a.draw.source.background ? -1 : 1;
           const x = a.draw.source.sortKey, y = b.draw.source.sortKey;
           if (!x || !y) return a.index - b.index;
-          return x[0] - y[0] || x[1] - y[1] || a.index - b.index;
+          return x[0] - y[0] || x[1] - y[1] || (x[2] ?? 0) - (y[2] ?? 0) || a.index - b.index;
         });
         const submitDraw = (renderPass, draw, pipeline = draw.pipeline) => {
           renderPass.setPipeline(pipeline);

@@ -59,27 +59,15 @@ function gradientAlpha(gradient, normalized) {
   }
   return gradient["key" + (count - 1)].a;
 }
-async function connectHomeParticles(renderer, resources, camera) {
+async function connectHomeParticles(renderer, resources, camera, runtime) {
   const [recording, abi] = await Promise.all([read("/home-particle-frames.json.gz"), read("/particle-frame-inputs.json.gz")]);
   if (!recording.complete || recording.format !== "stellar-draw/home-particle-frames/1" || recording.client.exeSha256 !== resources.client.exeSha256 || recording.items.length !== resources.items.length) {
     throw new Error("原首页粒子录制或客户端身份不符");
   }
-  const ambientClouds = [], sceneEffects = [];
-  for (const item of resources.items) {
-    const name = item.path.at(-1).trim();
-    if (name.startsWith("Cloud_Float_") || name.startsWith("Cloud_Blur_") || name.startsWith("Cloud_Ring_") || name.startsWith("Aura_Ring_")) ambientClouds.push(item);
-    else if (name === "Ring_Par" || name === "StarSky_BG") sceneEffects.push(item);
-    else throw new Error(`首页源图层缺少显示分类：${item.path.join("/")}`);
-  }
+  const ambientClouds = resources.items;
   if (!ambientClouds.length) throw new Error("首页源场景缺少浮云图层");
   const state = {
     layers: [],
-    excludedLayers: sceneEffects.map((item) => ({
-      source: item.source,
-      renderer: item.renderer,
-      path: item.path,
-      reason: ""
-    })),
     count: 0,
     samples: 0,
     time: 0,
@@ -95,6 +83,8 @@ async function connectHomeParticles(renderer, resources, camera) {
       const vertices = geometry.corners, firstInputs = decodeFrame(frame, record, vertices);
       const particles = particleRecords(frame, record.stride, abi.abi.fields);
       const source = await materializeParticleDraw(item.draw, resources);
+      const live = runtime.layers.find((layer) => layer.name === item.path.at(-1).trim() && layer.material === source.material.record.name);
+      if (!live) throw new Error("首页图层缺少运行状态");
       if (source.mesh.pointer !== record.sourceMesh.source || source.mesh.geometry.vertices !== vertices) {
         throw new Error("原首页粒子网格与原 CPU 输出不符");
       }
@@ -151,7 +141,7 @@ async function connectHomeParticles(renderer, resources, camera) {
           exposureScale: 0,
           worldTransformParams: [0, 0, 0, 1],
           uniforms,
-          sortKey: [item.rendererFields.m_SortingOrder, draw.renderState.effectiveQueue]
+          sortKey: [live.sortingOrder, live.queue, live.distance]
         });
         const index = await renderer.addDraw(src);
         const inputs = src.vertexBuffers.map((buffer, slot2) => ({ slot: slot2, semantic: draw.mesh.vertexBindings[buffer.attributes[0].shaderLocation] }));

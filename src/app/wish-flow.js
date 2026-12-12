@@ -6,6 +6,7 @@ import { createOriginalUiMaterial } from "../ui/material.js";
 import { createSourceAudio } from "./audio.js";
 import { mountResultPoster } from "../ui/result-poster.js";
 import { mountWishHome } from "../ui/wish-home.js";
+import { applyCanvasResolution } from "../ui/canvas.js";
 const packet = async (url, identity = false) => {
   const response = await fetchAsset(url);
   if (!response.ok) throw new Error(`${url} (${response.status})`);
@@ -112,7 +113,7 @@ async function startWishFlow(playbackReady) {
     };
     globalThis.stellarWish.material = itemMaterial;
     state.initialization = "ui-runtime-inputs";
-    const [qualityInputs, canvasInputs, maskInputs, aspectInputs, setupInputs] = await Promise.all([
+    const [qualityInputs, sourceCanvasInputs, maskInputs, aspectInputs, setupInputs] = await Promise.all([
       fetchAsset("/gacha-quality-inputs.json").then((r) => r.json()),
       packet("/ui-canvas-runtime-inputs.json.gz"),
       packet("/ui-smooth-mask-inputs.json.gz"),
@@ -145,6 +146,7 @@ async function startWishFlow(playbackReady) {
       packet("/ui-container-inputs.json.gz"),
       packet("/ui-platform-inputs.json.gz")
     ]);
+    const canvasInputs = await applyCanvasResolution(sourceCanvasInputs, platformInputs, ui);
     homeView = await mountWishHome({
       ui,
       uiSha256: uiRecord.sha256,

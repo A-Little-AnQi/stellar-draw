@@ -5340,6 +5340,51 @@
       "path": "ui-textures/ffebf98f50e47f42fb191c7d362fc4718d37da6aa5407525209e01e6acc11119.bin.gzip",
       "bytes": 75271,
       "sha256": "284d587613fb91a3073d375cba97a4b05c05310f4699bff52ae11b4b091f552e"
+    },
+    "/data/ui-resolution.json": {
+      "path": "data/ui-resolution.json",
+      "bytes": 293,
+      "sha256": "7e081c7ea70bb4bf067238c8e323d8bc86c5fa7f9fce77b58e466e70f06ae556"
+    },
+    "/data/home-runtime.json": {
+      "path": "data/home-runtime.json",
+      "bytes": 3623,
+      "sha256": "16323ba12d61b47b3313259592e0b75bace80b69c7f4c486a47e4775301148da"
+    },
+    "/particle-textures/8a0b4a2a076453e13fa03fb902f4c2613871a827e717da8a74b4d096d1752864.bin": {
+      "path": "particle-textures/8a0b4a2a076453e13fa03fb902f4c2613871a827e717da8a74b4d096d1752864.bin",
+      "bytes": 48,
+      "sha256": "8a0b4a2a076453e13fa03fb902f4c2613871a827e717da8a74b4d096d1752864"
+    },
+    "/particle-textures/952bc525cdcfbe92c3fc1c7876348ad8f257bf98491e9d35fc78a49c6ecc7c91.bin": {
+      "path": "particle-textures/952bc525cdcfbe92c3fc1c7876348ad8f257bf98491e9d35fc78a49c6ecc7c91.bin",
+      "bytes": 4194303,
+      "sha256": "952bc525cdcfbe92c3fc1c7876348ad8f257bf98491e9d35fc78a49c6ecc7c91"
+    },
+    "/particle-textures/cf4a7a12490207712de906db9eaee5bd812ea024f9e1916f3dad0efe468235c6.bin": {
+      "path": "particle-textures/cf4a7a12490207712de906db9eaee5bd812ea024f9e1916f3dad0efe468235c6.bin",
+      "bytes": 262144,
+      "sha256": "cf4a7a12490207712de906db9eaee5bd812ea024f9e1916f3dad0efe468235c6"
+    },
+    "/particle-textures/8dda0299486eede882494a45c49d650f2f9dbc8bbcf4e1ce9b2db3f7843f37f9.bin": {
+      "path": "particle-textures/8dda0299486eede882494a45c49d650f2f9dbc8bbcf4e1ce9b2db3f7843f37f9.bin",
+      "bytes": 65536,
+      "sha256": "8dda0299486eede882494a45c49d650f2f9dbc8bbcf4e1ce9b2db3f7843f37f9"
+    },
+    "/particle-textures/0b31eb973969d14f18cbba84ca252d9448310afea84cb707efad38ce3f608af8.bin": {
+      "path": "particle-textures/0b31eb973969d14f18cbba84ca252d9448310afea84cb707efad38ce3f608af8.bin",
+      "bytes": 349552,
+      "sha256": "0b31eb973969d14f18cbba84ca252d9448310afea84cb707efad38ce3f608af8"
+    },
+    "/particle-textures/6e462f3f5979af343dbd8e28209b5773067aecf177d8851410389bcaf3b37434.bin": {
+      "path": "particle-textures/6e462f3f5979af343dbd8e28209b5773067aecf177d8851410389bcaf3b37434.bin",
+      "bytes": 349552,
+      "sha256": "6e462f3f5979af343dbd8e28209b5773067aecf177d8851410389bcaf3b37434"
+    },
+    "/particle-textures/bee3ba101ccdbab3e85bcd9119ae1c8d90f6a7b3cf2f9a1711d7ca764af0fc68.bin": {
+      "path": "particle-textures/bee3ba101ccdbab3e85bcd9119ae1c8d90f6a7b3cf2f9a1711d7ca764af0fc68.bin",
+      "bytes": 349552,
+      "sha256": "bee3ba101ccdbab3e85bcd9119ae1c8d90f6a7b3cf2f9a1711d7ca764af0fc68"
     }
   }
 }
