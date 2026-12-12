@@ -6,3 +6,4 @@
 *.wav binary
 *.ttf binary
 *.otf binary
+assets/data/*.json -text

@@ -5343,8 +5343,8 @@
     },
     "/data/ui-resolution.json": {
       "path": "data/ui-resolution.json",
-      "bytes": 293,
-      "sha256": "7e081c7ea70bb4bf067238c8e323d8bc86c5fa7f9fce77b58e466e70f06ae556"
+      "bytes": 250,
+      "sha256": "8c888ed9252fa42ff66b9a48b89c282e0ac290b43b2c102eacbdc7bc8ef51323"
     },
     "/data/home-runtime.json": {
       "path": "data/home-runtime.json",
